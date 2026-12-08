@@ -1,0 +1,35 @@
+name: Dependabot auto-merge
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  build-and-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+    - name: Dependabot metadata
+      id: meta
+      uses: dependabot/fetch-metadata@v3
+    - uses: actions/checkout@v7
+    - uses: pnpm/action-setup@v4
+      with:
+        version: 11
+    - name: Setup Node.js environment
+      uses: actions/setup-node@v7
+      with:
+        node-version: '22.x'
+        cache: 'pnpm'
+    - run: pnpm install --frozen-lockfile
+    - run: pnpm run build
+    # Solo se fusionan automáticamente parches y menores; las mayores quedan para revisión manual.
+    # No hace falta lanzar el despliegue: Cloudflare Pages y Workers Builds despliegan solos con cada push a main.
+    - name: Merge PR
+      if: steps.meta.outputs.update-type != 'version-update:semver-major'
+      run: gh pr merge --squash "$PR_URL"
+      env:
+        PR_URL: ${{ github.event.pull_request.html_url }}
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

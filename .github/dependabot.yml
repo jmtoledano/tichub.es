@@ -1,0 +1,27 @@
+version: 2
+updates:
+  # Web (Astro) y el Worker de correo, que comparten el workspace de pnpm
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    groups:
+      # Todas las actualizaciones de seguridad en un único PR
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+      # Parches y menores en un único PR semanal
+      minor-and-patch:
+        applies-to: version-updates
+        update-types: ["minor", "patch"]
+        patterns: ["*"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      actions:
+        patterns: ["*"]
