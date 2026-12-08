@@ -11,14 +11,14 @@ Landing corporativa de TicHub construida con Astro y Tailwind CSS v4.
 ## Requisitos
 
 - Node.js 20+
-- npm 10+ (o pnpm)
+- pnpm 11+
 
 ## Desarrollo local
 
 Instalar dependencias:
 
 ```bash
-npm install
+pnpm install
 ```
 
 Arrancar servidor de desarrollo (segun flujo del proyecto):
@@ -35,16 +35,16 @@ astro dev logs
 astro dev stop
 ```
 
-Alternativa con scripts npm:
+Alternativa con los scripts de package.json:
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 ## Build de produccion
 
 ```bash
-npm run build
+pnpm run build
 ```
 
 Salida generada en la carpeta dist.
@@ -52,7 +52,7 @@ Salida generada en la carpeta dist.
 Preview local del build:
 
 ```bash
-npm run preview
+pnpm run preview
 ```
 
 ## Estructura principal
@@ -76,7 +76,7 @@ npm run preview
 
 Configuracion recomendada:
 
-- Build command: npm run build
+- Build command: pnpm run build
 - Build output directory: dist
 - Node version: 20
 - Framework preset: Astro
@@ -85,10 +85,10 @@ Con el repositorio conectado a Cloudflare Pages, cada push a la rama de producci
 
 ## Scripts disponibles
 
-- npm run dev
-- npm run build
-- npm run preview
-- npm run astro
+- pnpm run dev
+- pnpm run build
+- pnpm run preview
+- pnpm run astro
 
 ## Documentacion
 
