@@ -11,6 +11,6 @@
     "mimetext": "^3.0.28"
   },
   "devDependencies": {
-    "wrangler": "^3.90.0"
+    "wrangler": "^4.171.0"
   }
 }
